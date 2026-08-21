@@ -7,6 +7,7 @@
 
 namespace Modules\RadioHoererCharts\Controllers\Admin;
 
+use Ilch\Date;
 use Modules\RadioHoererCharts\Mappers\HoererCharts as HoererChartsMapper;
 use Ilch\Validation;
 
@@ -168,14 +169,14 @@ class Settings extends \Ilch\Controller\Admin
                 if (trim($this->getRequest()->getPost('start_datetime'))) {
                     $start_datetime = $this->getRequest()->getPost('start_datetime');
                     $input['start_datetime'] = $start_datetime;
-                    $rules['start_datetime'] = 'required|date:d.m.Y H\\:i';
+                    $rules['start_datetime'] = 'required|date:Y-m-d\TH\:i';
                 } else {
                     $start_datetime = '';
                 }
                 if (trim($this->getRequest()->getPost('end_datetime'))) {
                     $end_datetime = $this->getRequest()->getPost('end_datetime');
                     $input['end_datetime'] = $end_datetime;
-                    $rules['end_datetime'] = 'required|date:d.m.Y H\\:i';
+                    $rules['end_datetime'] = 'required|date:Y-m-d\TH\:i';
                 } else {
                     $end_datetime = '';
                 }
@@ -183,8 +184,8 @@ class Settings extends \Ilch\Controller\Admin
                 $validation = Validation::create($input, $rules);
 
                 if ($validation->isValid()) {
-                    $this->getConfig()->set('radio_hoerercharts_Start_Datetime', $start_datetime)
-                        ->set('radio_hoerercharts_End_Datetime', $end_datetime);
+                    $this->getConfig()->set('radio_hoerercharts_Start_Datetime', (new Date($start_datetime)))
+                        ->set('radio_hoerercharts_End_Datetime', (new Date($end_datetime)));
 
                     $this->redirect()
                         ->withMessage('saveSuccess')
